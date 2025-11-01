@@ -1,56 +1,79 @@
+import React from 'react';
 
-import React, { useState } from 'react';
-
-const Navigation = () => {
-  const [activeSection, setActiveSection] = useState('Home');
-
-  const handleClick = (section, e) => {
-    e.preventDefault(); // Отменяем стандартное поведение ссылки
-    setActiveSection(section); // Сохраняем выбранный раздел
-  };
-
+const Navigation = ({ activeView, onViewChange }) => {
   return (
-    <div>
-      <nav
+    <nav role="navigation" style={{ padding: '10px', backgroundColor: '#eee' }}>
+      <a
+        href="#home"
         style={{
-          padding: '10px',
-          backgroundColor: '#eee',
+          marginRight: '15px',
+          cursor: 'pointer',
+          //динамически задаём стиль текста
+          fontWeight: activeView === 'home' ? 'bold' : 'normal',
+          textDecoration: 'none',
+          color: '#000'
+        }}
+        //событие клик
+        onClick={(e) => {
+          e.preventDefault();
+          onViewChange('home');
         }}
       >
-        <a
-          href="#home"
-          style={{ marginRight: 15, cursor: 'pointer', fontWeight: activeSection === 'Home' ? 'bold' : 'normal' }}
-          onClick={(e) => handleClick('Home', e)}
-        >
-          Home
-        </a>
-        <a
-          href="#about"
-          style={{ marginRight: 15, cursor: 'pointer', fontWeight: activeSection === 'About' ? 'bold' : 'normal' }}
-          onClick={(e) => handleClick('About', e)}
-        >
-          About
-        </a>
-        <a
-          href="#contact"
-          style={{ cursor: 'pointer', fontWeight: activeSection === 'Contact' ? 'bold' : 'normal' }}
-          onClick={(e) => handleClick('Contact', e)}
-        >
-          Contact
-        </a>
-      </nav>
+        Home
+      </a>
 
-      {/* Отображаем информация на основе выбранного раздела */}
-      <div style={{ marginTop: 20, padding: 10, border: '1px solid #ccc' }}>
-        <h2>{activeSection}</h2>
-        <p>
-          {activeSection === 'Home' && 'Это раздел Home с приветственным текстом.'}
-          {activeSection === 'About' && 'Здесь находится информация о нас.'}
-          {activeSection === 'Contact' && 'Контактная информация и способы связи.'}
-        </p>
-      </div>
-    </div>
+      <a
+        href="#labs"
+        style={{
+          marginRight: '15px',
+          cursor: 'pointer',
+          fontWeight: activeView === 'labs' ? 'bold' : 'normal',
+          textDecoration: 'none',
+          color: '#000'
+        }}
+        onClick={(e) => {
+          e.preventDefault();
+          onViewChange('labs');
+        }}
+      >
+        Лаборатории
+      </a>
+
+      <a
+        href="#about"
+        style={{
+          marginRight: '15px',
+          cursor: 'pointer',
+          fontWeight: activeView === 'about' ? 'bold' : 'normal',
+          textDecoration: 'none',
+          color: '#000'
+        }}
+        onClick={(e) => {
+          e.preventDefault();
+          onViewChange('about');
+        }}
+      >
+        About
+      </a>
+
+      <a
+        href="#contact"
+        style={{
+          cursor: 'pointer',
+          fontWeight: activeView === 'contact' ? 'bold' : 'normal',
+          textDecoration: 'none',
+          color: '#000'
+        }}
+        onClick={(e) => {
+          e.preventDefault();
+          onViewChange('contact');
+        }}
+      >
+        Contact
+      </a>
+    </nav>
   );
 };
 
 export default Navigation;
+
